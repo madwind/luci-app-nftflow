@@ -742,6 +742,9 @@ return view.extend({
                 var tag = String(row && row.tag != null ? row.tag : '');
                 var uplink = numberOrNull(row && row.uplink);
                 var downlink = numberOrNull(row && row.downlink);
+                if (!uplink && !downlink)
+                    return;
+
                 var old = previous[trafficKey(kind, tag)];
                 var uploadRate = old && elapsed > 0 && uplink !== null && uplink >= old.uplink
                     ? (uplink - old.uplink) / elapsed : null;
